@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- 預先連接到字體網，減少加載時間 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+    <!-- 連接css 檔案 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/viewerjs/dist/viewer.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp"></script>
+</head>
+<body>
+    <div class="sticky top-0 px-6 py-6 bg-white shadow-lg z-50">
+        <!-- Here should be the top box -->
+        <div class="container mx-auto flex justify-between items-center">
+            <!-- it splits the box into two sides  -->
+            <div class="flex-1 min-w-0 " >
+                <h2 class="text-3xl font-bold leading-8 text-gray-900 sm:truncate" id="character_name">
+                  Here should be name 
+                </h2>
+            </div>
+            <div class="flex mt-0 ml-4 ">
+                <button type="button" id="back_to_story"
+                    class="inline-flex items-center px-4 py-2 rounded-md shadow-sm text-sm md:text-base font-bold text-white bg-indigo-600 hover:bg-indigo-700 ">
+                    返回故事背景
+                </button>
+            </div>
+                
+            </div>
+        </div>
+    </div>  
+
+    <div class="container mx-auto my-8 px-6 space-y-8">
+
+        
+
+        <!-- 區塊 B：共通「名詞解釋」 (大家內容都一樣) -->
+        <div class="bg-white rounded-2xl shadow-lg border border-neutral-200 p-6 md:p-12 sm:p-8 space-y-4">
+            <h3 class="text-xl font-bold text-gray-900 border-b pb-3 flex items-center gap-2">
+                📖 名詞解釋 <span class="text-xs font-normal bg-black text-black hover:text-white transition-colors cursor-pointer px-1 rounded">（呢部分其實沒咩用，但可以增加下小知識）</span>
+            </h3>
+            <div class="text-gray-700 text-sm sm:text-base space-y-3 md:space-y-7 leading-relaxed">
+                <p><strong><span class="text-bold">西塘</span>：</strong> 位於上海西南，一百五十餘里，隸屬浙江省嘉興市嘉善縣，位於江浙滬三地交界處，古名「斜塘」。</p>
+                <p><strong><span class="text-bold">遼西</span>：</strong>指遼河以西的地區，今遼寧省的西部以及河北省山海關以北。</p>
+                <p><strong><span class="text-bold">既視感</span>：</strong>一種生理現象，源自法語的外來詞，也可以翻譯成幻覺記憶，指明明沒有經歷過的事情或場景仿佛在某時某地經歷過的似曾相識之感。</p>
+                <p><strong><span class="text-bold">二錦餡</span>：</strong>浙江嘉興傳統名肴，做法為用肉嵌油麵筋一隻，豆腐皮包肉五隻，香菇一朵，置於陶罐，加雞湯、火腿片、冬筍、糖、酒等佐料，用棉紙封罐，上蒸籠蒸煮而成。其菜可下酒，湯可下飯。</p>
+                <p><strong><span class="text-bold">嘉善黃酒</span>：</strong> 嘉善的特產黃酒，酒液澄黃、透明、有光澤，醇香濃郁，味鮮甜、醇厚、柔和、爽口、味甘。</p>
+                <p><strong><span class="text-bold">王勃（約650年—約676年）</span>：</strong>字子安，唐代文學家、詩人。古絳州龍門（今山西省河津市）人，與楊炯、盧照鄰、駱賓王並稱為「王楊盧駱」、「初唐四傑」，代表作品有《滕王閣序》等。</p>
+                <p><strong><span class="text-bold">《格致彙編》</span>：</strong>刊物名，是上海地區最早的科學雜誌。1876年2月創刊，初為月刊，1890年起改為季刊，由英國人傅蘭雅（Gohn Fryer）主編，上海格致書室發售，對數學、物理、化學、生物、醫學都有介紹，有時還刊有帶有趣味性的科學小品「格物雜說」和「博物新聞」。 </p>
+                <p><strong><span class="text-bold">七年男女不同席、不共食</span>：</strong> 指男女長到七歲就不在一起坐、不在一起吃飯——出自《禮記》：六年教之數與方名，七年男女不同席不共食。</p>
+            </div>
+        </div>
+
+        <!-- 第一幕 -->
+        <div class="bg-red-50 border border-red-200 rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                <h3 class="text-lg font-bold text-red-900">第一幕劇本</h3>
+                
+            </div>
+            <!-- 點擊開啟 PDF 按鈕 -->
+            <div id="stage1-container" class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+                <!-- JS 動態填入按鈕 -->
+            </div>
+        </div>
+
+        <!-- 區塊 C：角色專屬任務與表現 (動態載入) -->
+        <div class="bg-white rounded-2xl shadow-lg border border-neutral-200 p-6 sm:p-8 space-y-6">
+            <div class="border-b pb-4">
+                <span class="text-base font-bold uppercase tracking-wider text-red-600 bg-red-50 px-3 py-1 rounded-full">階段任務</span>
+                <h3 class="text-2xl font-bold text-gray-900 mt-2" id="mission-title">9月20日 7:30（「課堂」內）寒暄</h3>
+            </div>
+
+            <!-- 表現與可詢問事項 -->
+            <div class="space-y-3">
+                <h4 class="font-bold text-gray-800 text-xl">📌 此階段必須做出以下”表現” ，還可以詢問想知道的事：</h4>
+                <ul class="list-decimal list-inside space-y-2 text-gray-700 text-sm sm:text-base bg-neutral-50 p-4 rounded-xl border border-neutral-100" id="mission-1">
+                    <!-- JS 動態填入 -->
+                </ul>
+            </div>
+
+            <!-- 目的 -->
+            <div class="space-y-3">
+                <h4 class="font-bold text-gray-800 text-xl">🎯 你的目的（一）：</h4>
+                <p class="text-base text-neutral-500">此階段的「目的」，在後面的階段繼續完成</p>
+                <ul class="list-decimal list-inside space-y-2 text-gray-700 text-sm sm:text-base bg-neutral-50 p-4 rounded-xl border border-neutral-100" id="goals-1">
+                    <!-- JS 動態填入 -->
+                </ul>
+            </div>
+
+            <!-- 回憶錄區塊 -->
+            <div class="space-y-3 border-t pt-6">
+                <h4 class="font-bold text-gray-800 text-xl">🧠 你的回憶（共4條）：</h4>
+                <p class="text-base text-neutral-500">當你聽到或見到以下的關鍵詞（你自己不能說出）時，可以翻開對應數字的回憶片段(觸發回憶)，回憶的內容不能給其他人閱讀，可以轉述或編造。</p>
+                <ul class="list-disc list-inside space-y-2 text-gray-700 text-sm sm:text-base bg-neutral-50 p-4 rounded-xl border border-neutral-100" id="memories">
+                    <!-- JS 動態填入 -->
+                </ul>
+            </div>
+
+        </div>
+        <div class="bg-white rounded-2xl shadow-lg border border-neutral-200 p-6 md:p-6 sm:p-8 space-y-4">            
+            <div class="pb-4 space-y-4" id="memories_card_title">
+            </div>
+
+        </div>
+
+        <div class="transition_box mt-8 text-center">
+            <button
+                type="button"
+                id="transition_button"
+                class="inline-flex items-center justify-center px-6 py-3 text-base font-bold text-red-500 hover:text-red-600 transition cursor-pointer"
+            >
+                按此進入第二幕
+            </button>
+        </div>
+
+        <div
+        id="confirm_box"
+        class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-60 hidden">
+            <div class="bg-white rounded-lg p-6 w-full max-w-sm shadow-lg mx-6 space-y-4">
+                <h3 id="confirm_message" class="text-lg font-bold mb4"></h3>
+                <div class="flex justify-end space-x-3">
+                <button
+                    id="confirm_ok"
+                    class="bg-green-400 rounded-lg px-4 py-2 cursor-pointer hover:bg-green-500">
+                    確認
+                </button>
+                <button
+                    id="confirm_cancel"
+                    class="px-4 py-2 bg-gray-300 rounded-lg hover:bg-gray-400 cursor-pointer">
+                    取消
+                </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="stage2" class="hidden mt-8 space-y-6">
+
+
+
+
+            <div class="bg-red-50 border border-red-200 rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h3 class="text-lg font-bold text-red-900">第二幕劇本</h3>
+                    
+                </div>
+                <!-- 點擊開啟 PDF 按鈕 -->
+                <div id="stage2-container" class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+                    <!-- JS 動態填入按鈕 -->
+                </div>
+
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg border border-neutral-200 p-6 sm:p-8 space-y-6">
+                <div class="border-b pb-4">
+                    <span class="text-base font-bold uppercase tracking-wider text-red-600 bg-red-50 px-3 py-1 rounded-full">最終任務</span>
+                    <h3 class="text-2xl font-bold text-gray-900 mt-2" id="mission-title">9月20日 10:00（「餐廳」）誰是真兇？</h3>
+                    <p class="banned_action mt-3 text-base italic font-bold text-red-500">
+                        <!-- JS 動態填入 -->
+                    </p>
+                </div>
+
+                <!-- 目的 -->
+                <div class="space-y-3">
+                    <h4 class="font-bold text-gray-800 text-xl">🎯 你的目的（二）：</h4>
+                    <ul class="list-decimal list-inside space-y-2 text-gray-700 text-sm sm:text-base bg-neutral-50 p-4 rounded-xl border border-neutral-100" id="goals-2">
+                        <!-- JS 動態填入 -->
+                    </ul>
+                </div>
+
+                <!-- 回憶錄區塊 -->
+                <div class="space-y-3 border-t pt-6">
+                    <h4 class="font-bold text-gray-800 text-xl">🤔你知道嗎？</h4>
+                    <ul class="list-decimal list-inside space-y-2 text-gray-700 text-sm sm:text-base bg-neutral-50 p-4 rounded-xl border border-neutral-100" id="final_question">
+                        <!-- JS 動態填入 -->
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="bg-red-50 border border-red-200 rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h3 class="text-lg font-bold text-red-900">完整劇本(包括第一，二幕)</h3>
+                    
+                </div>
+                <!-- 點擊開啟 PDF 按鈕 -->
+                <div id="final-container" class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+                    <!-- JS 動態填入按鈕 -->
+                </div>
+
+            </div>
+
+            <div class="ending_box mt-8 text-center">
+                <button
+                    type="button"
+                    id="ending_button"
+                    class="inline-flex items-center justify-center px-6 py-3 text-base font-bold text-red-500 hover:text-red-600 transition cursor-pointer"
+                >
+                    按此觀看結局
+                </button>
+            </div>  
+
+            <div class="ending_script hidden bg-red-50 border border-red-200 rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h3 class="text-lg font-bold text-red-900">結局</h3>
+                    
+                </div>
+                <!-- 點擊開啟 PDF 按鈕 -->
+                <div id="ending-container" class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+                    <!-- JS 動態填入按鈕 -->
+                </div>
+
+            </div>            
+
+
+
+
+        </div>
+
+
+
+
+
+
+    </div>
+
+</body>  
+
+<script>
+    const cardgroup = [
+            {
+                name: "爾芙的回憶",
+                key : 1 , 
+                cards: [
+                    { back: "card/e/e1.png", front: "card/e/e2.png", alt: "爾芙的回憶1" },
+                    { back: "card/e/e3.png", front: "card/e/e4.png", alt: "爾芙的回憶2" },
+                    { back: "card/e/e5.png", front: "card/e/e6.png", alt: "爾芙的回憶3" },
+                    { back: "card/e/e7.png", front: "card/e/e8.png", alt: "爾芙的回憶4" }
+                ]
+            },
+            {
+                name: "睿司的回憶",
+                key : 2 ,
+                cards: [
+                    { back: "card/r/r1.png", front: "card/r/r2.png", alt: "睿司的回憶1" },
+                    { back: "card/r/r3.png", front: "card/r/r4.png", alt: "睿司的回憶2" },
+                    { back: "card/r/r5.png", front: "card/r/r6.png", alt: "睿司的回憶3" },
+                    { back: "card/r/r7.png", front: "card/r/r8.png", alt: "睿司的回憶4" }
+                ]
+            },
+            {
+                name: "吾特的回憶",
+                key : 3 ,
+                cards: [
+                    { back: "card/w/w1.png", front: "card/w/w2.png", alt: "吾特的回憶1" },
+                    { back: "card/w/w3.png", front: "card/w/w4.png", alt: "吾特的回憶2" },
+                    { back: "card/w/w5.png", front: "card/w/w6.png", alt: "吾特的回憶3" },
+                    { back: "card/w/w7.png", front: "card/w/w8.png", alt: "吾特的回憶4" }
+                ]
+            },
+            {
+                name: "安梧的回憶",
+                key : 4 ,
+                cards: [
+                    { back: "card/n/n1.png", front: "card/n/n2.png", alt: "安梧的回憶1" },
+                    { back: "card/n/n3.png", front: "card/n/n4.png", alt: "安梧的回憶2" },
+                    { back: "card/n/n5.png", front: "card/n/n6.png", alt: "安梧的回憶3" },
+                    { back: "card/n/n7.png", front: "card/n/n8.png", alt: "安梧的回憶4" }
+                ]
+            },
+            {
+                name: "伍艾菲的回憶",
+                key : 5 ,
+                cards: [
+                    { back: "card/a/a1.png", front: "card/a/a2.png", alt: "伍艾菲的回憶1" },
+                    { back: "card/a/a3.png", front: "card/a/a4.png", alt: "伍艾菲的回憶2" },
+                    { back: "card/a/a5.png", front: "card/a/a6.png", alt: "伍艾菲的回憶3" },
+                    { back: "card/a/a7.png", front: "card/a/a8.png", alt: "伍艾菲的回憶4" }
+                ]
+            },
+
+
+
+
+
+        ];
+    const cardgroup2 = [
+            {
+                name : "1號房",
+                banned_key : 4 ,
+                cards : [               
+                    { back: "card/room1/1.png", front: "card/room1/2.png", alt: "Room1.1" },
+                    { back: "card/room1/3.png", front: "card/room1/4.png", alt: "Room1.2" },
+                    { back: "card/room1/5.png", front: "card/room1/6.png", alt: "Room1.3" },
+                    { back: "card/room1/7.png", front: "card/room1/8.png", alt: "Room1.4" }
+                ]
+            },
+            {
+                name : "2號房",
+                banned_key : 3 ,
+                cards : [               
+                    { back: "card/room2/1.png", front: "card/room2/2.png", alt: "Room2.1" },
+
+                ]
+            },
+            {
+                name : "3號房",
+                banned_key : 2 ,
+                cards : [               
+                    { back: "card/room3/1.png", front: "card/room3/2.png", alt: "Room3.1" },
+
+                ]
+            },            
+            {
+                name : "4號房",
+                banned_key : 1 ,
+                cards : [               
+                    { back: "card/room4/1.png", front: "card/room4/2.png", alt: "Room4.1" },
+                    { back: "card/room4/3.png", front: "card/room4/4.png", alt: "Room4.2" },
+
+                ]
+            },            
+            {
+                name : "5號房",
+                banned_key : 5 ,
+                cards : [               
+                    { back: "card/room5/1.png", front: "card/room5/2.png", alt: "Room5.1" },
+                    { back: "card/room5/3.png", front: "card/room5/4.png", alt: "Room5.2" },
+
+                ]
+            },
+
+
+
+            {
+                name: "時珞莊內",
+                ky : 1 , 
+                cards: [
+                    { back: "card/public_area/1.png", front: "card/public_area/2.png", alt: "public-area1" },
+                    { back: "card/public_area/3.png", front: "card/public_area/4.png", alt: "public-area2" },
+                    { back: "card/public_area/5.png", front: "card/public_area/6.png", alt: "public-area3" },
+                    { back: "card/public_area/7.png", front: "card/public_area/8.png", alt: "public-area4" },
+                    { back: "card/public_area/9.png", front: "card/public_area/10.png", alt: "public-area5" },
+                    { back: "card/public_area/11.png", front: "card/public_area/12.png", alt: "public-area6" },                    
+                    { back: "card/public_area/13.png", front: "card/public_area/14.png", alt: "public-area7" },
+                    { back: "card/public_area/15.png", front: "card/public_area/16.png", alt: "public-area8" },    
+                    { back: "card/public_area/17.png", front: "card/public_area/18.png", alt: "public-area9" },    
+                    { back: "card/public_area/19.png", front: "card/public_area/20.png", alt: "public-area10" },    
+                    { back: "card/public_area/21.png", front: "card/public_area/22.png", alt: "public-area11" }, 
+                    { back: "card/public_area/23.png", front: "card/public_area/24.png", alt: "public-area12" },                      
+                ]
+            },
+
+            {
+                name: "時珞莊外",
+                ky : 1 , 
+                cards: [
+                    { back: "card/outside/1.png", front: "card/outside/2.png", alt: "outside1" },
+                    { back: "card/outside/3.png", front: "card/outside/4.png", alt: "outside2" },
+                    { back: "card/outside/5.png", front: "card/outside/6.png", alt: "outside3" },
+                    { back: "card/outside/7.png", front: "card/outside/8.png", alt: "outside4" },
+                    { back: "card/outside/9.png", front: "card/outside/10.png", alt: "outside5" },
+                    
+                ]
+            },   
+
+            {
+                name: "秘密線索",
+                ky : 1 , 
+                cards: [
+                    { back: "card/secret/1.png", front: "card/secret/2.png", alt: "secret1" },
+                    { back: "card/secret/3.png", front: "card/secret/4.png", alt: "secret2" },
+                    { back: "card/secret/5.png", front: "card/secret/6.png", alt: "secret3" },
+                    { back: "card/secret/7.png", front: "card/secret/8.png", alt: "secret4" },
+                    { back: "card/secret/9.png", front: "card/secret/10.png", alt: "secret5" },
+                    { back: "card/secret/11.png", front: "card/secret/12.png", alt: "secret6" },                    
+                    { back: "card/secret/13.png", front: "card/secret/14.png", alt: "secret7" },
+            
+                ]
+            }   
+        ];     
+    if(!window.localStorage.getItem('character')){
+        window.location.href = 'character.html?' + Date.now()
+    };
+
+    $(document).on("click", ".card-container", function () {
+            $(this).find(".card-inner").toggleClass("is-flipped");
+    });
+
+
+    $(() => {
+        
+        let character = JSON.parse(window.localStorage.getItem('character'));
+        let name = character.name;
+        let stage1_container = $("#stage1-container");
+        let stage2_container = $("#stage2-container");
+        let final_container = $("#final-container");
+        let end_container = $("#ending-container")
+
+        if(character.script1){
+            stage1_container.append(
+                `<button type="button" class="stage1_button inline-flex items-center justify-center px-5 
+                py-3 rounded-xl shadow text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 
+                transition w-full sm:w-auto" stage1_link="${character.script1}">📄 請閱讀第一幕</button>`);
+        }
+
+        if(character.script2){
+            stage2_container.append(
+                `<button type="button" class="stage2_button inline-flex items-center justify-center px-5 
+                py-3 rounded-xl shadow text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 
+                transition w-full sm:w-auto" stage2_link="${character.script2}">📄 請閱讀第二幕</button>`);
+        }
+
+        if(character.script3){
+            final_container.append(
+                `<button type="button" class="stage3_button inline-flex items-center justify-center px-5 
+                py-3 rounded-xl shadow text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 
+                transition w-full sm:w-auto" stage3_link="${character.script3}">📄 完整劇本用於最終推理</button>`);
+        }
+
+        if(character.ending ){
+            end_container.append(
+                `<button type="button" class="ending_button inline-flex items-center justify-center px-5 
+                py-3 rounded-xl shadow text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 
+                transition w-full sm:w-auto" ending_link="${character.ending}">📄 結局內容 </button>`);
+        }
+
+
+        
+        $('#character_name').text(name);
+
+        let mission1_container = $("#mission-1");
+        mission1_container.empty();
+        if (character.mission1 && character.mission1.length > 0) {
+            character.mission1.forEach(haha => {
+                if (haha.startsWith("[STAR]")) {
+                    const text = haha.replace("[STAR]", "");
+                    mission1_container.append(
+                        `<li class="leading-relaxed "><span class="text-red-500 font-bold ml-1 mr-1">★</span>${text}<span class="text-red-500 font-bold mr-1">★</span></li>`
+                    );
+                } else {
+                    mission1_container.append(`<li class="leading-relaxed">${haha}</li>`);
+                }
+            });
+        }
+
+        let goal1_container = $("#goals-1");
+        let goal2_container = $("#goals-2");
+        goal1_container.empty();
+        goal2_container.empty();
+        if (character.goal1 && character.goal1.length > 0) {
+            character.goal1.forEach(haha => {
+                if (haha.startsWith("[STAR]")){
+                    const text = haha.replace("[STAR]" ,  "");
+                    goal1_container.append(
+                        `<li class="leading-relaxed list-none"><span class="text-red-500 font-bold ml-1 mr-1">★</span>${text}</li>`
+                    );
+                }
+                else {goal1_container.append(`<li class="leading-relaxed">${haha}</li>`);}
+            });
+        }
+        if (character.goal2  && character.goal2.length > 0){
+            character.goal2.forEach(haha => {
+                goal2_container.append(`<li class="leading-relaxed">${haha}</li>`)
+            })
+        }
+
+        let memories_container = $("#memories");
+        memories_container.empty();
+        if (character.memories && character.memories.length > 0) {
+            character.memories.forEach(haha => {
+                memories_container.append(`<li class="leading-relaxed">${haha}</li>`);
+            });
+        }
+
+        let final_question_container = $("#final_question");
+        final_question_container.empty();
+        if (character.Final_question && character.Final_question.length > 0){
+            character.Final_question.forEach(haha => {
+                final_question_container.append(`<li class="leading-relaxed">${haha}</li>`);
+            })
+        }
+
+
+        function findMemoryGroupByTitle(each_cardtitle, saved_character) {
+            if (each_cardtitle === "你的回憶") {
+                // 先用角色 id 對應（例如安梧 id 為 4 -> key: 4），找不到再用角色名稱關鍵字比對
+                let personal_memories = cardgroup.find(Bigbracket => Number(Bigbracket.key) === Number(saved_character.id));
+                // personal_memeories will save 你的回憶的 card information 
+                if (personal_memories) return personal_memories;
+                // 找到之後就會return 到外面的matched group
+
+                return cardgroup.find(Bigbracket => saved_character.name && saved_character.name.includes(Bigbracket.name.replace("的回憶", "")));
+            }
+
+            // 一般情況（例如 "爾芙的回憶"、"睿司的回憶"）直接用 name 對應
+            return cardgroup.find(Bigbracket => each_cardtitle === Bigbracket.name);
+        }
+
+
+
+        let memories_cardtitle = $("#memories_card_title");
+        memories_cardtitle.empty();
+
+        if (character.memories_card_title && character.memories_card_title.length > 0) {
+            character.memories_card_title.forEach(haha => {
+
+
+                memories_cardtitle.append(
+                    `<h3 class="text-2xl font-bold text-gray-900 mt-4 first:mt-0">${haha}</h3>`
+                );
+
+                // 2. 找出這個標題對應的 cardgroup 項目
+                const matchedGroup = findMemoryGroupByTitle(haha, character);
+
+                // 3. 在記憶體建立這組標題下方的卡牌 Grid 容器
+                let $cardGrid = $('<ul class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-5 pt-2"></ul>');
+
+                // 4. 把對應卡牌逐張塞進 $cardGrid
+                if (matchedGroup && matchedGroup.cards && matchedGroup.cards.length > 0) {
+                    matchedGroup.cards.forEach((card, idx) => {
+                        const num = idx + 1;
+                        // 每一個Card-container 是每一張卡的內容
+                        $cardGrid.append(`
+                            <li>
+                                <div class="card-container"> 
+                                    <div class="card-inner">
+                                        <div class="card-face card-back">
+                                            <img src="${card.back}" alt="${card.alt || haha + ' - 卡牌 ' + num + ' 背面'}">
+                                        </div>
+                                        <div class="card-face card-front">
+                                            <img src="${card.front}" alt="${card.alt || haha + ' - 卡牌 ' + num + ' 正面'}">
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        `);
+                    });
+                }
+
+                // 5. 把這組卡牌緊接在剛剛的 <h3> 下面放進 #memories_card_title
+                memories_cardtitle.append($cardGrid);
+            });
+        }
+
+
+
+        if (character.transition_message){
+            $("#transition_button").text(character.transition_message)
+        }
+
+        $("#confirm_message").text(`確認進入第二幕? `);
+
+        $("#transition_button").click(function(){
+            $("#confirm_box").removeClass("hidden");
+        })
+
+        if (character.banned_action){
+            $('.banned_action').text(character.banned_action);
+
+        }
+        function append2machine(cardgroup2 , character , memories_cardtitle){
+            if (!cardgroup2 || cardgroup2.length === 0 || !character || !memories_cardtitle) return;
+            const selected_char_key = Number(character.key);
+
+            cardgroup2.forEach(group => {
+                const validkey = selected_char_key>=1 && selected_char_key <=5
+                const have_banned_key  = (validkey &&
+                group.banned_key !== undefined &&
+                group.banned_key !== null &&
+                selected_char_key === Number(group.banned_key));
+            
+           //return false or true 
+            const banned_sentence  = have_banned_key    
+            ? ` <span class="text-red-600 text-lg font-bold ml-2">（你不能調查這房間）</span>`
+            : "";
+
+
+            memories_cardtitle.append(`<h3 class="text-2xl font-bold text-gray-900 mt-4">${group.name}${banned_sentence}</h3>`)
+
+            const $cardGrid = $('<ul class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-5 pt-2"></ul>');
+
+            if (group.cards && group.cards.length > 0) {
+                        group.cards.forEach((card, idx) => {
+                            const num = idx + 1;
+                            $cardGrid.append(`
+                                <li>
+                                    <div class="card-container">
+                                        <div class="card-inner">
+                                            <div class="card-face card-back">
+                                                <img src="${card.back}" alt="${card.alt || group.name + ' - 卡牌 ' + num + ' 背面'}">
+                                            </div>
+                                            <div class="card-face card-front">
+                                                <img src="${card.front}" alt="${card.alt || group.name + ' - 卡牌 ' + num + ' 正面'}">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                            `);
+                        });
+                    }
+
+                    memories_cardtitle.append($cardGrid);
+            });
+        }   
+
+        let appendstage2card = false ;
+
+        $("#confirm_ok").click(function () {
+            $("#stage2").removeClass("hidden")
+            $("#confirm_box").addClass("hidden");
+            $(".transition_box").addClass("hidden");
+
+            if(!appendstage2card ){
+                append2machine(cardgroup2 ,character , memories_cardtitle);
+                appendstage2card =true
+            }
+        })
+        $("#confirm_cancel").click(function () {
+            $("#confirm_box").addClass("hidden");})
+
+
+        $("#ending_button").click(function(){
+            $(".ending_box").addClass("hidden");
+            $(".ending_script").removeClass("hidden")
+        })
+
+
+
+
+
+
+
+        $(".stage1_button").click(function () {
+            let first_scene = $(this).attr("stage1_link");
+            window.open("script/" + first_scene, "_blank");
+        });
+
+        $(".stage2_button").click(function () {
+            let second_scene = $(this).attr("stage2_link");
+            window.open("script/" + second_scene, "_blank");
+        });
+
+         $(".stage3_button").click(function () {
+            let final_scene = $(this).attr("stage3_link");
+            window.open("script/" + final_scene, "_blank");
+        });     
+
+         $(".ending_button").click(function () {
+            let ending_scene = $(this).attr("ending_link");
+            window.open("script/" + ending_scene, "_blank");
+        });         
+        
+        
+
+        $('#back_to_story').click(function () {
+            // 跳轉回到選角頁面（帶上時間戳記防止快取）
+            window.location.href = 'bench.html?' + Date.now();});
+
+
+ 
+
+    })
+</script>
+</html>
